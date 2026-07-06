@@ -1,71 +1,50 @@
-# privacy-review-lint
+<p align="center">
+  <img src="assets/readme-cover.svg" alt="Privacy Review Lint cover" width="100%" />
+</p>
 
-`privacy-review-lint` is a small local CLI that lint privacy review notes for retention, purpose, and deletion gaps.
+# Privacy Review Lint
 
-## Why it is useful
+![stack](https://img.shields.io/badge/stack-Python-0891b2?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-b45309?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-be185d?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-4b5563?style=flat-square)
 
-Privacy reviews are more useful when core questions are answered consistently. This CLI checks review notes for missing purpose and retention signals.
+Lint privacy review notes for retention, purpose, and deletion gaps.
 
-## Key features
+## Why it exists
 
-- reads text, JSON, JSONL, or CSV inputs
-- returns Markdown or JSON reports
-- supports severity-based CI exit codes
-- keeps all checks deterministic and offline
-- includes focused rules for this project:
-- `purpose-tbd`: data purpose is unclear
-- `retention-forever`: retention period is too broad
-- `deletion-gap`: deletion path is missing
+Small review tasks are easy to skip when the signal lives in notes, spreadsheets, or loosely formatted exports. `privacy-review-lint` turns those checks into a repeatable command with plain findings and CI-friendly exit codes.
 
-## Installation
+## Quick run
 
 ```bash
 python -m pip install -e ".[dev]"
-```
-
-## Usage
-
-```bash
 privacy-review-lint examples/sample.txt
-privacy-review-lint examples/sample.txt --json
-privacy-review-lint path/to/input.txt --fail-on medium --out report.md
-python -m privacy_review_lint --help
+privacy-review-lint examples/sample.txt --json --fail-on medium
 ```
 
-Example input:
+## Rule set
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `purpose-tbd` | high | data purpose is unclear |
+| `retention-forever` | medium | retention period is too broad |
+| `deletion-gap` | low | deletion path is missing |
+
+## Input
+
+The reader accepts plain text, JSON, JSONL, and CSV. That keeps it useful for hand-written notes, review exports, and small automation jobs.
+
+## Sample risky input
 
 ```text
-collect user email purpose TBD retention forever deletion not supported
+examples/sample.txt
 ```
 
-## CLI options
-
-```text
-privacy-review-lint INPUT [--format auto|text|jsonl|csv|json] [--json]
-             [--fail-on low|medium|high] [--out PATH]
-```
-
-`INPUT` is any privacy review markdown or intake text. The tool exits with code `2` when findings meet the selected
-threshold, which makes it easy to use in GitHub Actions or release checks.
-
-## Workflow
-
-```mermaid
-flowchart LR
-    A[input file] --> B[format reader]
-    B --> C[project-specific rules]
-    C --> D[risk score]
-    D --> E[Markdown or JSON report]
-```
-
-## Tests
+## Development
 
 ```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m privacy_review_lint --help
 ```
 
-## License
-
-MIT
+`cli.py` handles arguments, `core.py` reads and evaluates records, and `rules.py` keeps the Privacy Review Lint policy easy to review.
