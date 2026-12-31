@@ -1,5 +1,7 @@
 # privacy-review-lint
 
+This project is now part of [recordlint](https://github.com/mertefekurt/recordlint) as `recordlint check privacy-review-lint`. This repository is archived.
+
 Lint privacy review notes for retention, purpose, and deletion gaps.
 
 It is a small command-line checker with no dependencies. Give it a file of short, plain-language records and it reports the ones that match a known problem.
